@@ -33,7 +33,7 @@
 	
     <div id="gallery" class="gallery">
         <% photoData.forEach(function(image){ %>
-            <img src="/gallery/thumbs/<%=image.filename%>" alt="<%=image.alttext%>" loading="lazy" class="thumbs" data-id="<%= image.id %> data-filename="<%= image.src %>">
+            <img src="/gallery/thumbs/<%=image.filename%>" alt="<%=image.alttext%>" loading="lazy" class="thumbs" data-id="<%= image.id %>" data-filename="<%=image.filename%>">
             <% }); %>
     </div>
 

@@ -8,6 +8,7 @@ window.onload = function(){
 }
 
 function openModal(e){
+	console.log(e.target)
 	document.querySelector("#modalImage").src = "/gallery/normal/" + e.target.dataset.filename;
 	document.querySelector("#modalCaption").innerHTML = e.target.alt;
 	document.querySelector("#modal").showModal();

@@ -46,14 +46,18 @@ const fotoGaleriiVaade = async (req, res) => {
 		
 		sqlReq = 'SELECT id, filename, alttext FROM galleryphotos WHERE privacy >= ? AND deleted IS NULL LIMIT ?,?';
 		
-        const [galeriifotod] = await conn.execute(sqlReq, [privacy, limit, skip]);
+        const [galeriifotod] = await conn.execute(sqlReq, [privacy, skip, limit ]);
 		let photoData = [];
 		for (let i = 0; i < galeriifotod.length; i ++){
 			let altText = "Galeriipilt";
 			if(galeriifotod[i].alttext != ""){
 				altText = galeriifotod[i].alttext;
 			}
-			photoData.push({id: galeriifotod[i].id, src: galeriifotod[i].filename, alt: altText});
+			photoData.push({
+				id: galeriifotod[i].id,
+				src: galeriifotod[i].filename, 
+				alt: altText
+			});
 		}
 		
 		//nav lingid:
@@ -71,7 +75,7 @@ const fotoGaleriiVaade = async (req, res) => {
 			galleryLinks += `<a href="/fotogalerii/${page + 1}">Järgmine leht</a>`;
 		}
 		
-		res.render('fotogalerii', { photoData: galeriifotod, imagehref: process.env.GALLERY_THUMBNAIL });
+		res.render('fotogalerii', { photoData: galeriifotod, imagehref: process.env.GALLERY_THUMBNAIL, links: galleryLinks });
 	}
 	catch (err) {
 		console.log('Viga galerii laadimisel: ' + err);
