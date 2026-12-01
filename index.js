@@ -186,4 +186,10 @@ app.use('/signup', signupRouter);
 const signinRouter = require('./routes/signinRoutes');
 app.use('/signin', signinRouter);
 
+//Sisselogimine
+const eksamitestRouter = require('./routes/eksamitestRoutes');
+app.use('/test', eksamitestRouter);
+
+
+
 app.listen(5214);
